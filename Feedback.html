@@ -101,8 +101,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color
 
 <div class="btns">
 <button class="p" id="bcp">Copiar texto</button>
-<button class="p" id="bsh">1) Enviar texto</button>
-<button class="p" id="bfo">2) Enviar fotos</button>
+<button class="p" id="bsh">Compartilhar com fotos</button>
 <button id="bcl">Limpar tudo</button>
 </div>
 <div id="st"></div>
@@ -312,20 +311,21 @@ $('badd').onclick=function(){
 $('bcp').onclick=function(){
   copiar(texto()).then(function(){status('✅ Texto copiado! Cole no WhatsApp/e-mail.')},function(){status('Não consegui copiar. Selecione a prévia e copie manualmente.')});
 };
+var etapa=0,ROT='Compartilhar com fotos';
+function resetEtapa(){etapa=0;$('bsh').textContent=ROT}
+function todasFotos(){var f=[];blocos.forEach(function(b){b.fotos.forEach(function(x){f.push(x.file)})});return f}
 $('bsh').onclick=function(){
-  if(navigator.share){
-    navigator.share({text:texto()}).then(function(){status('✅ Texto enviado. Agora toque em "2) Enviar fotos".')},function(e){if(e&&e.name!=='AbortError')status('Não foi possível compartilhar ('+(e&&e.name||'erro')+'). Use "Copiar texto".')});
+  var files=todasFotos();
+  if(!navigator.share){status('Seu navegador não compartilha direto. Use "Copiar texto" e anexe as fotos.');return}
+  if(etapa===0){
+    navigator.share({text:texto()}).then(function(){
+      if(files.length){etapa=1;$('bsh').textContent='📸 Agora enviar as fotos';status('✅ Texto enviado. Toque de novo no botão para enviar as fotos.')}
+      else status('✅ Texto enviado.');
+    },function(e){if(e&&e.name!=='AbortError')status('Não foi possível compartilhar ('+(e&&e.name||'erro')+'). Use "Copiar texto".')});
   }else{
-    status('Seu navegador não compartilha direto. Use "Copiar texto".');
-  }
-};
-$('bfo').onclick=function(){
-  var files=[];blocos.forEach(function(b){b.fotos.forEach(function(f){files.push(f.file)})});
-  if(!files.length){status('Nenhuma foto adicionada.');return}
-  if(navigator.share&&navigator.canShare&&navigator.canShare({files:files})){
-    navigator.share({files:files}).then(function(){status('✅ Fotos enviadas.')},function(e){if(e&&e.name!=='AbortError')status('Não foi possível compartilhar as fotos ('+(e&&e.name||'erro')+').')});
-  }else{
-    status('Seu navegador não compartilha fotos. Anexe as fotos manualmente.');
+    if(!files.length){resetEtapa();status('Nenhuma foto adicionada.');return}
+    if(!(navigator.canShare&&navigator.canShare({files:files}))){resetEtapa();status('Seu navegador não compartilha fotos. Anexe as fotos manualmente.');return}
+    navigator.share({files:files}).then(function(){resetEtapa();status('✅ Fotos enviadas.')},function(e){if(e&&e.name!=='AbortError'){resetEtapa();status('Não foi possível compartilhar as fotos ('+(e&&e.name||'erro')+').')}});
   }
 };
 $('bcl').onclick=function(){
@@ -333,7 +333,7 @@ $('bcl').onclick=function(){
   if(!b.dataset.c){b.dataset.c='1';b.textContent='Toque de novo para limpar';setTimeout(function(){b.dataset.c='';b.textContent='Limpar tudo'},3000);return}
   b.dataset.c='';b.textContent='Limpar tudo';
   blocos.forEach(function(x){x.fotos.forEach(function(f){URL.revokeObjectURL(f.url)})});
-  blocos=[novo()];$('dt').value=hoje();salvar();montar();preview();status('Pronto para o próximo feedback.');
+  blocos=[novo()];$('dt').value=hoje();resetEtapa();salvar();montar();preview();status('Pronto para o próximo feedback.');
 };
 montar();preview();
 })();
