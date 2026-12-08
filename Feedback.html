@@ -101,7 +101,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color
 
 <div class="btns">
 <button class="p" id="bcp">Copiar texto</button>
-<button class="p" id="bsh">Compartilhar com fotos</button>
+<button class="p" id="bsh">1) Enviar texto</button>
+<button class="p" id="bfo">2) Enviar fotos</button>
 <button id="bcl">Limpar tudo</button>
 </div>
 <div id="st"></div>
@@ -312,13 +313,19 @@ $('bcp').onclick=function(){
   copiar(texto()).then(function(){status('✅ Texto copiado! Cole no WhatsApp/e-mail.')},function(){status('Não consegui copiar. Selecione a prévia e copie manualmente.')});
 };
 $('bsh').onclick=function(){
-  var files=[];blocos.forEach(function(b){b.fotos.forEach(function(f){files.push(f.file)})});
-  var dados={text:texto()};
-  if(files.length)dados.files=files;
-  if(navigator.share&&(!files.length||(navigator.canShare&&navigator.canShare({files:files})))){
-    navigator.share(dados).then(function(){status('✅ Enviado para o compartilhamento.')},function(e){if(e&&e.name!=='AbortError')status('Não foi possível compartilhar ('+(e&&e.name||'erro')+'). Use "Copiar texto" e anexe as fotos.')});
+  if(navigator.share){
+    navigator.share({text:texto()}).then(function(){status('✅ Texto enviado. Agora toque em "2) Enviar fotos".')},function(e){if(e&&e.name!=='AbortError')status('Não foi possível compartilhar ('+(e&&e.name||'erro')+'). Use "Copiar texto".')});
   }else{
-    status('Seu navegador não compartilha fotos junto ('+(navigator.share?'sem suporte a arquivos':'sem suporte a compartilhar')+'). Use "Copiar texto" e anexe as fotos manualmente.');
+    status('Seu navegador não compartilha direto. Use "Copiar texto".');
+  }
+};
+$('bfo').onclick=function(){
+  var files=[];blocos.forEach(function(b){b.fotos.forEach(function(f){files.push(f.file)})});
+  if(!files.length){status('Nenhuma foto adicionada.');return}
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:files})){
+    navigator.share({files:files}).then(function(){status('✅ Fotos enviadas.')},function(e){if(e&&e.name!=='AbortError')status('Não foi possível compartilhar as fotos ('+(e&&e.name||'erro')+').')});
+  }else{
+    status('Seu navegador não compartilha fotos. Anexe as fotos manualmente.');
   }
 };
 $('bcl').onclick=function(){
