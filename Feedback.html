@@ -53,6 +53,12 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;margin:20px 0 6px}
 #okmsg{margin:0;font-size:1.05rem;font-weight:500}
 #okbox.mostra .okc{animation:pop .4s ease both}
 #okbox.mostra #okmsg{animation:subir .4s ease both}
+.tut{display:block;width:100%;min-height:44px;margin-top:10px;border:0;background:transparent;color:var(--ac);font-size:.95rem}
+#modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;width:100%;max-width:640px}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mvid{position:relative;padding-top:56.25%;margin-top:10px;background:#000;border-radius:8px}
+.mlk{display:block;text-align:center;margin-top:10px;font-size:.88rem;color:var(--ac)}
 #entrada.entra{animation:subir .4s ease both}
 #bem.pop{animation:pop .4s ease both}
 #app.anim>*{animation:subir .45s ease both}
@@ -73,6 +79,7 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;margin:20px 0 6px}
 .ossug{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .sugbtn{text-align:left;min-height:44px;line-height:1.4;font-size:.9rem}
 .osok{background:var(--bg);border:1px solid var(--ac);color:var(--tx);border-radius:8px;padding:8px 10px;font-size:.88rem;margin-top:6px}
+.locos{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .locinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
 .locdica{font-size:.8rem;color:var(--mut)}
 .loctodos{padding:5px 10px;font-size:.8rem}
@@ -83,6 +90,24 @@ button.p{background:var(--grad);border-color:var(--ac)}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 :root[data-theme="escuro"]{--bg:#14161a;--card:#1e2127;--tx:#eceff3;--mut:#9aa3b0;--bd:#343a44;--ac:#4c8dff;--act:#0b0d10;--dg:#ff6b6b;--h1:#eceff3;--grad:#4c8dff;color-scheme:dark}
 :root[data-theme="claro"]{--bg:#f5f6f8;--card:#fff;--tx:#1b1e23;--mut:#6a7280;--bd:#d9dde3;--ac:#7c3aed;--act:#fff;--dg:#c62828;--h1:#5b21b6;--grad:linear-gradient(135deg,#7c3aed,#a855f7);color-scheme:light}
+.vinc{border:1px solid var(--ac);border-radius:10px;padding:12px;background:var(--bg);margin-top:4px}
+.vinc.sem{border:1px dashed var(--bd)}
+.vinc .vt{font-size:.8rem;color:var(--ac);font-weight:600}
+.vinc .vn{font-size:1.1rem;font-weight:600;margin-top:2px}
+.vinc .va{font-size:.85rem;color:var(--mut);margin-top:2px}
+.vinc button{width:100%;min-height:44px;margin-top:10px}
+.vinc.mini{padding:6px 10px}
+#boas{max-width:640px;margin:0 auto;padding:16px}
+#boas .card{text-align:center;padding:32px 20px}
+#boas h2{margin:2px 0 24px}
+#boas button{width:100%;min-height:48px}
+.bic{width:72px;height:72px;border-radius:50%;border:1px solid var(--ac);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:32px}
+.bsd{color:var(--mut)}
+#boas .card>*{animation:subir .5s ease both}
+#boas .card>*:nth-child(2){animation-delay:.1s}
+#boas .card>*:nth-child(3){animation-delay:.2s}
+#boas .card>*:nth-child(4){animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){#boas .card>*{animation:none}}
 </style>
 </head>
 <body>
@@ -94,9 +119,19 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color
 <input id="nm" autocomplete="name" placeholder="Ex.: Mingau">
 <div class="dica">Pode colocar qualquer nome</div>
 <button type="button" class="p" id="bent" style="width:100%;margin-top:14px">Entrar</button>
+<button type="button" class="tut" id="btut">▶ Primeira vez? Veja o tutorial</button>
 <div id="bem"></div>
 </div>
 <div id="okbox" hidden><div class="okc">✓</div><p id="okmsg"></p></div>
+</div></div>
+</section>
+
+<section id="boas" hidden>
+<div class="ent"><div class="card">
+<div class="bic" aria-hidden="true">📋</div>
+<div class="bsd" id="bsd"></div>
+<h2 id="bnm"></h2>
+<button type="button" class="p" id="bcomeca">Começar feedback</button>
 </div></div>
 </section>
 
@@ -130,6 +165,14 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color
 <div id="st"></div>
 <footer>Criado por <strong>Mingau</strong></footer>
 </main>
+
+<div id="modal" hidden role="dialog" aria-modal="true" aria-label="Tutorial">
+<div class="mbox">
+<div class="mtop"><strong>Tutorial</strong><button type="button" id="mfecha">Fechar</button></div>
+<div class="mvid" id="mvid"></div>
+<a class="mlk" href="https://youtu.be/8rvMqwDNDVM" target="_blank" rel="noopener">Abrir no YouTube</a>
+</div>
+</div>
 
 <script>
 (function(){
@@ -166,7 +209,30 @@ function entrar(){
 $('bent').onclick=entrar;
 $('nm').addEventListener('keydown',function(e){if(e.key==='Enter')entrar()});
 $('btn-troca').onclick=mostrarEntrada;
-var ns=nomeSalvo();if(ns)mostrarApp(ns);else mostrarEntrada();
+var VIDEO_ID='8rvMqwDNDVM';
+function abreTut(){
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+VIDEO_ID+'?rel=0&playsinline=1';
+  f.title='Tutorial do Feedback Diário';
+  f.allow='autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen=true;
+  f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:8px';
+  $('mvid').innerHTML='';$('mvid').appendChild(f);
+  $('modal').hidden=false;$('mfecha').focus();
+}
+function fechaTut(){$('modal').hidden=true;$('mvid').innerHTML=''}
+$('btut').onclick=abreTut;
+$('mfecha').onclick=fechaTut;
+$('modal').onclick=function(e){if(e.target===$('modal'))fechaTut()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('modal').hidden)fechaTut()});
+function mostrarBoas(n){
+  var h=new Date().getHours();
+  $('bsd').textContent=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+  $('bnm').textContent='Bem-vindo, '+n+'!';
+  $('boas').hidden=false;
+  $('bcomeca').onclick=function(){$('boas').hidden=true;mostrarApp(n);var a=$('app');a.classList.remove('anim');void a.offsetWidth;a.classList.add('anim')};
+}
+var ns=nomeSalvo();if(ns)mostrarBoas(ns);else mostrarEntrada();
 var DIAS=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
 var blocos=[];
 var PADRAO=['Gustavo Henryque','Sandro Rabelo','Gustavo Brandão','Joel Junio','João Victor','Fernando Felix','Willian Reis','Homero Paixão'];
@@ -176,14 +242,20 @@ try{var mudou=false;catalogo=catalogo.map(function(n){if(n==='Sandor Rabelo'){mu
 function salvaCat(){try{localStorage.setItem('fb_catalogo',JSON.stringify(catalogo))}catch(e){}}
 var refs=[];
 var OS_ELE=[
-{n:'270159',a:'Planta 1, Planta 2, laboratórios, britagens, Crivo, Oficina Central, GEP, Hidro',l:['Britagem 1','Britagem 2','Crivo','GEP','Hidrometalurgia','Laboratório Químico','Oficina Central','Planta 1','Planta 2']},
-{n:'270151',a:'Blocos H e T, refeitórios, barragens',l:['Barragem Eustáquio','Barragem Santo Antônio','Bloco H','Bloco T','Refeitório Arena (Mina)','Refeitório Eustáquio','Refeitório Planta 1','Refeitório Planta 2','Refeitório PSAT']},
-{n:'270170',a:'EQM, PSAT/PET, Mina, Pool de veículos',l:['EQM (Equipamentos Móveis)','PSAT']}
+{n:'270159',t:'Elétrica',a:'Planta 1, Planta 2, laboratórios, britagens, Crivo, Oficina Central, GEP, Hidro',l:['Britagem 1','Britagem 2','Crivo','GEP','Hidrometalurgia','Laboratório Químico','Oficina Central','Planta 1','Planta 2']},
+{n:'270151',t:'Elétrica',a:'Blocos H e T, refeitórios, barragens',l:['Barragem Eustáquio','Barragem Santo Antônio','Bloco H','Bloco T','Refeitório Arena (Mina)','Refeitório Eustáquio','Refeitório Planta 1','Refeitório Planta 2','Refeitório PSAT']},
+{n:'270170',t:'Elétrica',a:'EQM, PSAT/PET, Mina, Pool de veículos',l:['EQM (Equipamentos Móveis)','PSAT']},
+{n:'270175',t:'Multidisciplinar',a:'Vila dos Gerentes',l:['Vila dos Gerentes']},
+{n:'270176',t:'Multidisciplinar',a:'Casa Kinross',l:['Casa Kinross']},
+{n:'270178',t:'Multidisciplinar',a:'Pátio Crivo',l:['Pátio Crivo']},
+{n:'270174',t:'Multidisciplinar',a:'Almoxarifado',l:['Almoxarifado']}
 ];
 var LOCAIS_PADRAO=['Planta 1','Planta 2','Usina Planta 1','Usina Planta 2','Almoxarifado','Bloco T','Bloco H','Palácio de Amostra','Refeitório Planta 1','Refeitório Planta 2','Refeitório PSAT','Refeitório Eustáquio','Refeitório Arena (Mina)','Check Point 1','Check Point 2','Check Point 3','Check Point 4','Setor de Treinamento','Oficina Central','EQM (Equipamentos Móveis)','Crivo','Meio Ambiente','GEP','Britagem 1','Britagem 2','Laboratório Químico','Hidrometalurgia','PSAT','Barragem Eustáquio','Barragem Santo Antônio','Estação Machadinha'];
 var locais=[];try{locais=JSON.parse(localStorage.getItem('fb_locais')||'[]')||[]}catch(e){locais=[]}
 try{if(!localStorage.getItem('fb_locais_semente')){LOCAIS_PADRAO.forEach(function(n){if(locais.indexOf(n)<0)locais.push(n)});localStorage.setItem('fb_locais',JSON.stringify(locais));localStorage.setItem('fb_locais_semente','1')}}catch(e){if(!locais.length)locais=LOCAIS_PADRAO.slice()}
 function salvaLoc(){try{localStorage.setItem('fb_locais',JSON.stringify(locais))}catch(e){}}
+var NOVOS_LOCAIS=['Vila dos Gerentes','Casa Kinross','Pátio Crivo'];
+try{if(!localStorage.getItem('fb_locais_v2')){NOVOS_LOCAIS.forEach(function(n){if(locais.indexOf(n)<0)locais.push(n)});salvaLoc();localStorage.setItem('fb_locais_v2','1')}}catch(e){NOVOS_LOCAIS.forEach(function(n){if(locais.indexOf(n)<0)locais.push(n)})}
 
 function novo(d){return {os:(d&&d.os)||'',pes:(d&&d.pes)||'',rel:(d&&d.rel)||'',obs:(d&&d.obs)||'',status:(d&&d.status)||'',local:(d&&d.local)||'',fotos:[]}}
 function hoje(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -232,8 +304,8 @@ function montar(){
     card.innerHTML='<div class="bh"><strong>'+(i===0?'Participantes':'OS '+(i+1))+'</strong><button type="button" class="rm">Remover</button></div>'+
       '<label>Um nome por linha</label><textarea class="pes" style="min-height:80px" aria-label="Participantes" placeholder="Ex.:&#10;João&#10;Maria"></textarea>'+
       '<div class="cat"><input class="cbusca" aria-label="Novo nome" placeholder="Novo nome (para adicionar ao catálogo)"><div class="chips"></div><div class="catbtns"><button type="button" class="cadd">＋ Adicionar ao catálogo</button><button type="button" class="cger">Gerenciar</button></div></div>'+
+      '<label>Local</label><select class="loc" aria-label="Local"></select><div class="locinfo"><span class="locdica"></span><button type="button" class="loctodos" hidden>Mostrar todos</button></div><div class="locos"></div><div class="locadd"><input class="locnovo" aria-label="Novo local" placeholder="Novo local (para adicionar à lista)"><button type="button" class="locbtn">＋ Adicionar local</button></div>'+
       '<label>Número da OS</label><input class="os" aria-label="Número da OS" placeholder="Nº da OS" autocomplete="off"><div class="ossug"></div><div class="osok" hidden></div>'+
-      '<label>Local</label><select class="loc" aria-label="Local"></select><div class="locinfo"><span class="locdica"></span><button type="button" class="loctodos" hidden>Mostrar todos</button></div><div class="locadd"><input class="locnovo" aria-label="Novo local" placeholder="Novo local (para adicionar à lista)"><button type="button" class="locbtn">＋ Adicionar local</button></div>'+
       '<label>O que foi feito</label><textarea class="rel" aria-label="Relatório" placeholder="Descreva as atividades..."></textarea>'+
       '<label>Observação (opcional)</label><textarea class="obs" style="min-height:80px" aria-label="Observação" placeholder="Algo que aconteceu na área e precisa ser registrado..."></textarea>'+
       '<label>Status da atividade</label><select class="sel" aria-label="Status da atividade"><option value="">Selecione...</option><option>Concluída</option><option>Em andamento</option><option>Pendente</option><option>Paralisada</option></select>'+
@@ -246,7 +318,7 @@ function montar(){
     obs.oninput=function(){b.obs=obs.value;salvar();preview()};
     sel.onchange=function(){b.status=sel.value;salvar();preview()};
     var loc=card.querySelector('.loc'),lnovo=card.querySelector('.locnovo'),lbtn=card.querySelector('.locbtn');
-    var ossug=card.querySelector('.ossug'),osok=card.querySelector('.osok'),ldica=card.querySelector('.locdica'),ltodos=card.querySelector('.loctodos'),grupo=null,verTodos=false;
+    var ossug=card.querySelector('.ossug'),osok=card.querySelector('.osok'),ldica=card.querySelector('.locdica'),ltodos=card.querySelector('.loctodos'),locos=card.querySelector('.locos'),grupo=null,verTodos=false;
     function desenhaLoc(){
       loc.innerHTML='';
       var o0=document.createElement('option');o0.value='';o0.textContent='Selecione o local...';loc.appendChild(o0);
@@ -263,17 +335,37 @@ function montar(){
       var ex=OS_ELE.filter(function(x){return x.n===v})[0]||null;
       var parc=(v.length>=3&&!ex)?OS_ELE.filter(function(x){return x.n.indexOf(v)===0}):[];
       if(ex!==grupo){grupo=ex;verTodos=false;desenhaLoc()}
-      if(ex){osok.hidden=false;osok.textContent='✓ Elétrica · '+ex.a}
+      sugereLocal();
+      if(ex){osok.hidden=false;osok.textContent='✓ '+ex.t+' · '+ex.a}
       parc.forEach(function(x){
-        var bt=document.createElement('button');bt.type='button';bt.className='sugbtn';bt.textContent=x.n+' · Elétrica · '+x.a;
+        var bt=document.createElement('button');bt.type='button';bt.className='sugbtn';bt.textContent=x.n+' · '+x.t+' · '+x.a;
         bt.onclick=function(){os.value=x.n;b.os=x.n;salvar();preview();sugere()};
         ossug.appendChild(bt);
       });
     }
+    function sugereLocal(){
+      locos.innerHTML='';
+      if(!b.local)return;
+      var g=OS_ELE.filter(function(x){return x.l.indexOf(b.local)>=0})[0];
+      var cx=document.createElement('div');cx.className='vinc'+(g?'':' sem');
+      function linha(cls,txt){var d=document.createElement('div');d.className=cls;d.textContent=txt;cx.appendChild(d)}
+      if(g&&b.os.replace(/\D/g,'')===g.n){cx.className='vinc mini';linha('vt','✓ OS '+g.n+' · '+g.t+' vinculada');locos.appendChild(cx);return}
+      linha('vt',g?'OS vinculada a '+b.local:b.local);
+      linha('vn',g?g.n+' · '+g.t:'Nenhuma OS vinculada');
+      linha('va',g?g.a:'Digite o número da OS manualmente.');
+      if(g){
+        var bt=document.createElement('button');bt.type='button';bt.className='p';
+        bt.textContent='Usar essa OS';
+        bt.onclick=function(){os.value=g.n;b.os=g.n;salvar();preview();sugere()};
+        cx.appendChild(bt);
+      }
+      locos.appendChild(cx);
+    }
     ltodos.onclick=function(){verTodos=!verTodos;desenhaLoc()};
     desenhaLoc();
     sugere();
-    loc.onchange=function(){b.local=loc.value;salvar();preview()};
+    sugereLocal();
+    loc.onchange=function(){b.local=loc.value;salvar();preview();sugereLocal()};
     lbtn.onclick=function(){
       var n=lnovo.value.trim();
       if(!n){status('Digite o nome do local para adicionar.');return}
@@ -329,7 +421,8 @@ function montar(){
     card.querySelector('.cam').onclick=function(){fc.click()};
     card.querySelector('.gal').onclick=function(){fg.click()};
     var rm=card.querySelector('.rm');
-    rm.onclick=function(){
+    if(i===0){rm.textContent='Limpar participantes';rm.onclick=function(){b.pes='';pes.value='';salvar();preview();desenha();status('Participantes limpos.')}}
+    else rm.onclick=function(){
       if(blocos.length<2){status('Precisa ter pelo menos uma OS.');return}
       if(!rm.dataset.c){rm.dataset.c='1';rm.textContent='Toque para confirmar';setTimeout(function(){rm.dataset.c='';rm.textContent='Remover'},3000);return}
       b.fotos.forEach(function(f){URL.revokeObjectURL(f.url)});
