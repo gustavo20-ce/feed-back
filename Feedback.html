@@ -421,8 +421,15 @@ function montar(){
       return f;
     }
     var fc=inp(true),fg=inp(false);
-    card.querySelector('.cam').onclick=function(){fc.click()};
-    card.querySelector('.gal').onclick=function(){fg.click()};
+    function abre(inpt){
+      if(!window.showOpenFilePicker||!window.matchMedia('(pointer:fine)').matches){inpt.click();return}
+      window.showOpenFilePicker({startIn:'pictures',multiple:true,types:[{description:'Imagens',accept:{'image/*':['.jpg','.jpeg','.png','.webp','.gif','.bmp','.heic']}}]})
+      .then(function(hs){return Promise.all(hs.map(function(h){return h.getFile()}))})
+      .then(function(fs){fs.forEach(function(file){b.fotos.push({file:file,url:URL.createObjectURL(file)})});grade(b,grid);preview()})
+      .catch(function(e){if(!e||e.name!=='AbortError')inpt.click()});
+    }
+    card.querySelector('.cam').onclick=function(){abre(fc)};
+    card.querySelector('.gal').onclick=function(){abre(fg)};
     var rm=card.querySelector('.rm');
     if(i===0){rm.textContent='Limpar participantes';rm.onclick=function(){b.pes='';pes.value='';salvar();preview();desenha();status('Participantes limpos.')}}
     else rm.onclick=function(){
