@@ -283,7 +283,10 @@ function status(m){$('st').textContent=m}
 function salvar(){
   try{localStorage.setItem('fb_rascunho2',JSON.stringify(blocos.map(function(b){return {os:b.os,pes:b.pes,rel:b.rel,obs:b.obs,status:b.status,local:b.local}})))}catch(e){}
 }
+var enviado=null;
+function rotulo(){$('bsh').textContent=enviado===null?'Compartilhar com fotos':'2º Enviar fotos'}
 function preview(){
+  if(enviado!==null&&enviado!==texto()){enviado=null;rotulo()}
   var i=info();$('wd').textContent=i.dia?i.dia+' • '+i.br:'';
   $('pv').textContent=texto();
 }
@@ -459,13 +462,15 @@ $('bcp').onclick=function(){
 };
 $('bsh').onclick=function(){
   var files=[];blocos.forEach(function(b){b.fotos.forEach(function(f){files.push(f.file)})});
-  var dados={text:texto()};
-  if(files.length)dados.files=files;
-  if(navigator.share&&(!files.length||(navigator.canShare&&navigator.canShare({files:files})))){
-    navigator.share(dados).then(function(){status('✅ Enviado para o compartilhamento.')},function(e){if(e&&e.name!=='AbortError')status('Não foi possível compartilhar ('+(e&&e.name||'erro')+'). Use "Copiar texto" e anexe as fotos.')});
-  }else{
-    status('Seu navegador não compartilha fotos junto ('+(navigator.share?'sem suporte a arquivos':'sem suporte a compartilhar')+'). Use "Copiar texto" e anexe as fotos manualmente.');
+  var t=texto(),passo2=files.length>0&&enviado===t;
+  if(!navigator.share||(files.length&&!(navigator.canShare&&navigator.canShare({files:files})))){
+    status('Seu navegador não compartilha fotos ('+(navigator.share?'sem suporte a arquivos':'sem suporte a compartilhar')+'). Use "Copiar texto" e anexe as fotos manualmente.');
+    return;
   }
+  navigator.share(passo2?{files:files}:{text:t}).then(function(){
+    if(files.length&&!passo2){enviado=t;rotulo();status('✅ Texto enviado. Agora toque em "2º Enviar fotos" e escolha a mesma conversa.')}
+    else{enviado=null;rotulo();status('✅ Enviado para o compartilhamento.')}
+  },function(e){if(e&&e.name!=='AbortError')status('Não foi possível compartilhar ('+(e&&e.name||'erro')+'). Use "Copiar texto" e anexe as fotos.')});
 };
 $('bcl').onclick=function(){
   var b=$('bcl');
