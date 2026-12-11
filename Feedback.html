@@ -15,6 +15,9 @@ h1{font-size:1.3rem;margin:4px 0 14px}
 label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
 .card>label:first-child{margin-top:0}
 input,textarea,select{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px}
+input[type="date"]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;min-height:44px;text-align:left}
+input[type="date"]::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
+input[type="date"]::-webkit-calendar-picker-indicator{margin:0}
 textarea{min-height:120px;resize:vertical}
 .wd{font-size:.9rem;color:var(--ac);margin-top:6px;font-weight:600}
 button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:11px 14px;border-radius:10px;cursor:pointer}
