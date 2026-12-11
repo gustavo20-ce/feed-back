@@ -247,6 +247,8 @@ var PADRAO=['Gustavo Henryque','Sandro Rabelo','Gustavo Brandão','Joel Junio','
 var catalogo=[];try{catalogo=JSON.parse(localStorage.getItem('fb_catalogo')||'[]')||[]}catch(e){catalogo=[]}
 try{if(!localStorage.getItem('fb_semente')){PADRAO.forEach(function(n){if(!catalogo.some(function(x){return x.toLowerCase()===n.toLowerCase()}))catalogo.push(n)});catalogo.sort(function(x,y){return x.localeCompare(y,'pt-BR')});localStorage.setItem('fb_catalogo',JSON.stringify(catalogo));localStorage.setItem('fb_semente','1')}}catch(e){if(!catalogo.length)catalogo=PADRAO.slice()}
 try{var mudou=false;catalogo=catalogo.map(function(n){if(n==='Sandor Rabelo'){mudou=true;return 'Sandro Rabelo'}return n});if(mudou)localStorage.setItem('fb_catalogo',JSON.stringify(catalogo))}catch(e){}
+var NOVOS_NOMES=['Kevin Alec'];
+try{if(!localStorage.getItem('fb_nomes_v2')){NOVOS_NOMES.forEach(function(n){if(!catalogo.some(function(x){return x.toLowerCase()===n.toLowerCase()}))catalogo.push(n)});catalogo.sort(function(x,y){return x.localeCompare(y,'pt-BR')});localStorage.setItem('fb_catalogo',JSON.stringify(catalogo));localStorage.setItem('fb_nomes_v2','1')}}catch(e){if(catalogo.indexOf('Kevin Alec')<0)catalogo.push('Kevin Alec')}
 function salvaCat(){try{localStorage.setItem('fb_catalogo',JSON.stringify(catalogo))}catch(e){}}
 var refs=[];
 var OS_ELE=[
