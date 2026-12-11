@@ -53,6 +53,8 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;margin:20px 0 6px}
 #okmsg{margin:0;font-size:1.05rem;font-weight:500}
 #okbox.mostra .okc{animation:pop .4s ease both}
 #okbox.mostra #okmsg{animation:subir .4s ease both}
+.topdir{display:flex;align-items:center;gap:8px}
+.help{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-weight:700;font-size:1.05rem}
 .tut{display:block;width:100%;min-height:44px;margin-top:10px;border:0;background:transparent;color:var(--ac);font-size:.95rem}
 #modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 .mbox{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;width:100%;max-width:640px}
@@ -132,11 +134,12 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color
 <div class="bsd" id="bsd"></div>
 <h2 id="bnm"></h2>
 <button type="button" class="p" id="bcomeca">Começar feedback</button>
+<button type="button" class="tut" id="btut2">▶ Ver tutorial</button>
 </div></div>
 </section>
 
 <main id="app" hidden>
-<div class="top"><h1>📋 Feedback Diário</h1><select id="tema" aria-label="Tema"><option value="roxo">🟣 Roxo</option><option value="escuro">🌙 Escuro</option><option value="claro">☀️ Claro</option></select></div>
+<div class="top"><h1>📋 Feedback Diário</h1><div class="topdir"><button type="button" id="bhelp" class="help" aria-label="Ver tutorial" title="Ver tutorial">?</button><select id="tema" aria-label="Tema"><option value="roxo">🟣 Roxo</option><option value="escuro">🌙 Escuro</option><option value="claro">☀️ Claro</option></select></div></div>
 
 <div class="card bv">
 <div class="bvr"><strong id="bvt">👋 Bem-vindo ao Feedback Diário!</strong><button type="button" id="btn-troca">Trocar nome</button></div>
@@ -222,6 +225,8 @@ function abreTut(){
 }
 function fechaTut(){$('modal').hidden=true;$('mvid').innerHTML=''}
 $('btut').onclick=abreTut;
+$('btut2').onclick=abreTut;
+$('bhelp').onclick=abreTut;
 $('mfecha').onclick=fechaTut;
 $('modal').onclick=function(e){if(e.target===$('modal'))fechaTut()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('modal').hidden)fechaTut()});
