@@ -29,6 +29,7 @@ button.p{background:var(--ac);color:var(--act);border-color:var(--ac);font-weigh
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .ph{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--bd)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .sp{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.72rem;color:var(--mut);word-break:break-all;background:var(--bg)}
 .ph button{position:absolute;top:4px;right:4px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;border:0;font-size:.9rem}
 .add{width:100%;border-style:dashed;margin-bottom:12px;color:var(--ac);font-weight:600}
 pre{white-space:pre-wrap;word-break:break-word;margin:0;font:inherit;font-size:.95rem}
@@ -59,7 +60,7 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;margin:20px 0 6px}
 .topdir{display:flex;align-items:center;gap:8px}
 .help{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-weight:700;font-size:1.05rem}
 .tut{display:block;width:100%;min-height:44px;margin-top:10px;border:0;background:transparent;color:var(--ac);font-size:.95rem}
-#modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#modal,#mdev{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 .mbox{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;width:100%;max-width:640px}
 .mtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .mvid{position:relative;padding-top:56.25%;margin-top:10px;background:#000;border-radius:8px}
@@ -112,6 +113,17 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color
 #boas .card>*:nth-child(2){animation-delay:.1s}
 #boas .card>*:nth-child(3){animation-delay:.2s}
 #boas .card>*:nth-child(4){animation-delay:.3s}
+#boas .card>*:nth-child(n+5){animation-delay:.4s}
+.dev{text-align:center}
+.fala{position:relative;background:var(--bg);border:1px solid var(--ac);border-radius:14px;padding:12px 14px;margin:2px 0 18px;line-height:1.35}
+.fala span{display:block;font-size:.88rem;color:var(--mut);margin-bottom:4px}
+.fala b{font-size:1.05rem;color:var(--tx)}
+.fala:after{content:"";position:absolute;left:50%;bottom:-9px;width:16px;height:16px;background:var(--bg);border-right:1px solid var(--ac);border-bottom:1px solid var(--ac);transform:translateX(-50%) rotate(45deg)}
+.obreiro{display:block;margin:0 auto 10px;width:160px;height:170px}
+.obreiro .braco{transform-origin:112px 72px;animation:mexe 1.1s ease-in-out infinite}
+@keyframes mexe{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(11deg)}}
+@media (prefers-reduced-motion:reduce){.obreiro .braco{animation:none}}
+.p2{display:block;width:100%;min-height:48px;line-height:46px;margin-top:10px;text-align:center;border:1px solid var(--ac);border-radius:10px;color:var(--ac);text-decoration:none;font-weight:600}
 @media (prefers-reduced-motion:reduce){#boas .card>*{animation:none}}
 </style>
 </head>
@@ -137,6 +149,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color
 <div class="bsd" id="bsd"></div>
 <h2 id="bnm"></h2>
 <button type="button" class="p" id="bcomeca">Começar feedback</button>
+<a class="p2" id="btestes" href="#">⚡ Teste de fuga terra</a>
 <button type="button" class="tut" id="btut2">▶ Ver tutorial</button>
 </div></div>
 </section>
@@ -171,6 +184,38 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color
 <div id="st"></div>
 <footer>Criado por <strong>Mingau</strong></footer>
 </main>
+
+<div id="mdev" hidden role="dialog" aria-modal="true" aria-label="Em desenvolvimento">
+<div class="mbox dev">
+<div class="fala"><span>Opa! Estou fazendo uma manutenção por aqui.</span><b>Está sendo desenvolvido algo bom!</b></div>
+<svg class="obreiro" viewBox="0 0 160 170" aria-hidden="true">
+<ellipse cx="80" cy="163" rx="44" ry="6" fill="#000" opacity=".25"/>
+<rect x="58" y="108" width="18" height="46" rx="4" fill="#2b3a67"/>
+<rect x="84" y="108" width="18" height="46" rx="4" fill="#2b3a67"/>
+<rect x="54" y="150" width="24" height="11" rx="4" fill="#3b2f2f"/>
+<rect x="82" y="150" width="24" height="11" rx="4" fill="#3b2f2f"/>
+<line x1="48" y1="76" x2="40" y2="104" stroke="#ff8a1f" stroke-width="14" stroke-linecap="round"/>
+<circle cx="40" cy="106" r="7" fill="#f1c9a5"/>
+<rect x="50" y="62" width="60" height="52" rx="10" fill="#ff8a1f"/>
+<rect x="50" y="86" width="60" height="7" fill="#e8ecf2"/>
+<rect x="74" y="62" width="12" height="52" fill="#e8ecf2" opacity=".85"/>
+<g class="braco">
+<line x1="112" y1="72" x2="134" y2="48" stroke="#ff8a1f" stroke-width="14" stroke-linecap="round"/>
+<circle cx="134" cy="48" r="7" fill="#f1c9a5"/>
+<line x1="134" y1="48" x2="150" y2="24" stroke="#c9d1dc" stroke-width="6" stroke-linecap="round"/>
+<circle cx="151" cy="22" r="8" fill="none" stroke="#c9d1dc" stroke-width="5"/>
+</g>
+<circle cx="80" cy="42" r="20" fill="#f1c9a5"/>
+<circle cx="73" cy="43" r="2.2" fill="#222"/>
+<circle cx="87" cy="43" r="2.2" fill="#222"/>
+<path d="M72 50 Q80 57 88 50" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M58 38 Q58 16 80 16 Q102 16 102 38 Z" fill="#ffd23f"/>
+<rect x="76" y="16" width="8" height="20" fill="#f5c000"/>
+<rect x="52" y="36" width="56" height="6" rx="3" fill="#f5c000"/>
+</svg>
+<button type="button" class="p" id="mdfecha" style="width:100%">Entendi</button>
+</div>
+</div>
 
 <div id="modal" hidden role="dialog" aria-modal="true" aria-label="Tutorial">
 <div class="mbox">
@@ -230,6 +275,12 @@ function fechaTut(){$('modal').hidden=true;$('mvid').innerHTML=''}
 $('btut').onclick=abreTut;
 $('btut2').onclick=abreTut;
 $('bhelp').onclick=abreTut;
+function abreDev(){$('mdev').hidden=false;$('mdfecha').focus()}
+function fechaDev(){$('mdev').hidden=true}
+$('btestes').onclick=function(e){e.preventDefault();abreDev()};
+$('mdfecha').onclick=fechaDev;
+$('mdev').onclick=function(e){if(e.target===$('mdev'))fechaDev()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mdev').hidden)fechaDev()});
 $('mfecha').onclick=fechaTut;
 $('modal').onclick=function(e){if(e.target===$('modal'))fechaTut()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('modal').hidden)fechaTut()});
@@ -300,14 +351,46 @@ function preview(){
   var i=info();$('wd').textContent=i.dia?i.dia+' • '+i.br:'';
   $('pv').textContent=texto();
 }
+function ehImagem(f){return /^image\//.test(f.type||'')||/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name||'')}
+function miniatura(file){
+  return new Promise(function(res){
+    if(window.createImageBitmap){
+      createImageBitmap(file,{resizeWidth:320,resizeQuality:'low'}).then(function(bm){
+        try{
+          var c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);
+          if(bm.close)bm.close();
+          c.toBlob(function(bl){res(bl?URL.createObjectURL(bl):null)},'image/jpeg',0.72);
+        }catch(e){res(null)}
+      },function(){res(null)});
+    }else{try{res(URL.createObjectURL(file))}catch(e){res(null)}}
+  });
+}
+function adicionaFotos(b,files,grid){
+  var arr=Array.prototype.slice.call(files),imgs=arr.filter(ehImagem),ign=arr.length-imgs.length;
+  imgs.forEach(function(file){
+    var o={file:file,url:null,pronto:false};b.fotos.push(o);
+    miniatura(file).then(function(u){
+      if(b.fotos.indexOf(o)<0){if(u)URL.revokeObjectURL(u);return}
+      o.url=u;o.pronto=true;grade(b,grid);
+    });
+  });
+  grade(b,grid);preview();
+  if(ign)status(ign+(ign===1?' arquivo ignorado':' arquivos ignorados')+': só entram imagens.');
+}
 function grade(b,grid){
   grid.innerHTML='';
   b.fotos.forEach(function(f,idx){
     var d=document.createElement('div');d.className='ph';
-    var im=document.createElement('img');im.src=f.url;im.alt='Foto '+(idx+1);
-    var x=document.createElement('button');x.type='button';x.textContent='✕';
-    x.onclick=function(){URL.revokeObjectURL(f.url);b.fotos.splice(idx,1);grade(b,grid);preview()};
-    d.appendChild(im);d.appendChild(x);grid.appendChild(d);
+    if(f.url){
+      var im=document.createElement('img');im.src=f.url;im.alt='Foto '+(idx+1);
+      im.onerror=function(){var p=document.createElement('div');p.className='sp';p.textContent='Sem prévia · '+(f.file.name||'foto');im.replaceWith(p)};
+      d.appendChild(im);
+    }else{
+      var p=document.createElement('div');p.className='sp';p.textContent=f.pronto?('Sem prévia · '+(f.file.name||'foto')):'Carregando...';d.appendChild(p);
+    }
+    var x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Remover foto');
+    x.onclick=function(){if(f.url)URL.revokeObjectURL(f.url);b.fotos.splice(idx,1);grade(b,grid);preview()};
+    d.appendChild(x);grid.appendChild(d);
   });
 }
 function montar(){
@@ -425,18 +508,19 @@ function montar(){
       var f=document.createElement('input');f.type='file';f.accept='image/*';
       if(cam)f.setAttribute('capture','environment');else f.multiple=true;
       f.onchange=function(){
-        Array.prototype.forEach.call(f.files,function(file){b.fotos.push({file:file,url:URL.createObjectURL(file)})});
-        grade(b,grid);preview();f.value='';
+        adicionaFotos(b,f.files,grid);f.value='';
       };
       return f;
     }
     var fc=inp(true),fg=inp(false);
     function abre(inpt){
       if(!window.showOpenFilePicker||!window.matchMedia('(pointer:fine)').matches){inpt.click();return}
-      window.showOpenFilePicker({startIn:'pictures',multiple:true,types:[{description:'Imagens',accept:{'image/*':['.jpg','.jpeg','.png','.webp','.gif','.bmp','.heic']}}]})
-      .then(function(hs){return Promise.all(hs.map(function(h){return h.getFile()}))})
-      .then(function(fs){fs.forEach(function(file){b.fotos.push({file:file,url:URL.createObjectURL(file)})});grade(b,grid);preview()})
-      .catch(function(e){if(!e||e.name!=='AbortError')inpt.click()});
+      var p;
+      try{p=window.showOpenFilePicker({startIn:'pictures',multiple:true,excludeAcceptAllOption:true,types:[{description:'Imagens',accept:{'image/*':['.jpg','.jpeg','.png','.webp','.gif','.bmp','.heic']}}]})}
+      catch(e){inpt.click();return}
+      p.then(function(hs){return Promise.all(hs.map(function(h){return h.getFile()}))},function(e){if(!e||e.name!=='AbortError')inpt.click();return null})
+       .then(function(fs){if(fs)adicionaFotos(b,fs,grid)})
+       .catch(function(e){status('Não consegui abrir as fotos ('+((e&&e.name)||'erro')+'). Tente de novo.')});
     }
     card.querySelector('.cam').onclick=function(){abre(fc)};
     card.querySelector('.gal').onclick=function(){abre(fg)};
@@ -445,7 +529,7 @@ function montar(){
     else rm.onclick=function(){
       if(blocos.length<2){status('Precisa ter pelo menos uma OS.');return}
       if(!rm.dataset.c){rm.dataset.c='1';rm.textContent='Toque para confirmar';setTimeout(function(){rm.dataset.c='';rm.textContent='Remover'},3000);return}
-      b.fotos.forEach(function(f){URL.revokeObjectURL(f.url)});
+      b.fotos.forEach(function(f){if(f.url)URL.revokeObjectURL(f.url)});
       blocos.splice(i,1);salvar();montar();preview();
     };
     grade(b,grid);
@@ -493,7 +577,7 @@ $('bcl').onclick=function(){
   var b=$('bcl');
   if(!b.dataset.c){b.dataset.c='1';b.textContent='Toque de novo para limpar';setTimeout(function(){b.dataset.c='';b.textContent='Limpar tudo'},3000);return}
   b.dataset.c='';b.textContent='Limpar tudo';
-  blocos.forEach(function(x){x.fotos.forEach(function(f){URL.revokeObjectURL(f.url)})});
+  blocos.forEach(function(x){x.fotos.forEach(function(f){if(f.url)URL.revokeObjectURL(f.url)})});
   blocos=[novo()];$('dt').value=hoje();salvar();montar();preview();status('Pronto para o próximo feedback.');
 };
 montar();preview();
